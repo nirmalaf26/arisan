@@ -1,0 +1,60 @@
+/** 
+ * Ionic CSS Variables 
+ * Theme: The Matcha Latte (Dusty Pink + Sage Green)
+ **/
+:root {
+  /** primary (Dusty Pink) **/
+  --ion-color-primary: #dfb4b6;
+  --ion-color-primary-rgb: 223,180,182;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0,0,0;
+  --ion-color-primary-shade: #c49e9f;
+  --ion-color-primary-tint: #e2bcbd;
+
+  /** secondary (Sage Green) **/
+  --ion-color-secondary: #859b6c;
+  --ion-color-secondary-rgb: 133,155,108;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #75885f;
+  --ion-color-secondary-tint: #91a57b;
+
+  /** tertiary (Beige/Cream) **/
+  --ion-color-tertiary: #eadbc1;
+  --ion-color-tertiary-rgb: 234,219,193;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0,0,0;
+  --ion-color-tertiary-shade: #cebfac;
+  --ion-color-tertiary-tint: #ebdfc7;
+
+  /** Light **/
+  --ion-color-light: #ffffff;
+  --ion-color-light-rgb: 255,255,255;
+  --ion-color-light-contrast: #859b6c;
+  --ion-color-light-contrast-rgb: 133,155,108;
+  --ion-color-light-shade: #e0e0e0;
+  --ion-color-light-tint: #ffffff;
+
+  /** Global Text & Background for Light Airiness **/
+  --ion-background-color: #fdfcf9;
+  --ion-background-color-rgb: 253,252,249;
+  --ion-text-color: #3b3633;
+  --ion-text-color-rgb: 59,54,51;
+
+  /** Status Colors **/
+  --ion-color-success: #859b6c;
+  --ion-color-success-rgb: 133,155,108;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-warning: #eadbc1;
+  --ion-color-warning-rgb: 234,219,193;
+}
+
+/** If you want to force this aesthetic on Dark Mode as well, uncomment below: **/
+@media (prefers-color-scheme: dark) {
+  /*
+  body {
+    --ion-background-color: #3b3633;
+    --ion-text-color: #fdfcf9;
+  }
+  */
+}

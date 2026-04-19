@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Arisanna</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="resetWinnersOnly()">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+      <ion-button (click)="resetAll()" color="danger">
+        <ion-icon slot="icon-only" name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <ion-list *ngIf="winners.length > 0; else noWinners">
+    <ion-list-header>
+      <ion-label>Daftar Pemenang Arisan</ion-label>
+    </ion-list-header>
+    
+    <ion-item *ngFor="let w of winners; let i = index">
+      <ion-avatar slot="start" style="background: var(--ion-color-secondary); color: white; display:flex; justify-content:center; align-items:center;">
+        #{{ winners.length - i }}
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ w.name }}</h2>
+        <p>{{ w.dateWon | date:'medium' }}</p>
+      </ion-label>
+      <ion-icon name="trophy" color="warning" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noWinners>
+    <div class="ion-text-center ion-padding" style="margin-top: 50px; color: gray;">
+      <ion-icon name="time-outline" style="font-size: 64px;"></ion-icon>
+      <h2>Belum Ada Pemenang</h2>
+      <p>Lakukan pengundian di menu Kocok untuk melihat riwayat pemenang.</p>
+    </div>
+  </ng-template>
+
+</ion-content>

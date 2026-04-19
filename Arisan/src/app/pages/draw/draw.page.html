@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title>Arisanna</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="draw-container" *ngIf="eligibleParticipants.length > 0; else noParticipants">
+    
+    <div class="spinner-box" [class.spinning]="isDrawing">
+      <div class="name-display">
+        {{ currentNameView }}
+      </div>
+    </div>
+
+    <p class="ion-text-center" style="color: gray;">
+      <ion-icon name="phone-portrait-outline" style="font-size: 24px; vertical-align: middle;"></ion-icon>
+      Goyangkan HP Anda untuk memulai kocokan!
+    </p>
+
+    <!-- Fallback Manual Button -->
+    <ion-button expand="block" shape="round" color="primary" 
+                (click)="startDraw()" 
+                [disabled]="isDrawing" 
+                style="margin-top: 20px; width: 80%;">
+      <ion-icon name="shuffle-outline" slot="start"></ion-icon>
+      Kocok Manual
+    </ion-button>
+
+    <ion-card class="result-card" *ngIf="winnerResult">
+      <ion-card-header>
+        <ion-card-subtitle color="success">Pemenang Arisan</ion-card-subtitle>
+        <ion-card-title>{{ winnerResult.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button fill="outline" color="success" routerLink="/tabs/history">Lihat Riwayat</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <ng-template #noParticipants>
+    <div class="ion-text-center ion-padding" style="margin-top: 50px; color: gray;">
+      <ion-icon name="sad-outline" style="font-size: 64px;"></ion-icon>
+      <h2>Tidak Ada Peserta</h2>
+      <p>Semua peserta sudah menang, atau belum ada peserta yang didaftarkan.</p>
+      <ion-button routerLink="/tabs/participants">Tambah Peserta</ion-button>
+    </div>
+  </ng-template>
+
+</ion-content>

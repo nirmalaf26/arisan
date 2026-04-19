@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Arisanna</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Card Dana Arisan -->
+  <ion-card color="tertiary">
+    <ion-card-header>
+      <ion-card-subtitle>Dana Arisan</ion-card-subtitle>
+      <ion-card-title>Rp {{ totalCollected | number }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span>Simpanan per Orang: <br><strong>Rp {{ nominal | number }}</strong></span>
+        <ion-button size="small" color="light" (click)="setNominal()">Ubah</ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Tambah Peserta -->
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Tambah Peserta Baru</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-input [(ngModel)]="newName" placeholder="Nama Peserta" (keyup.enter)="addParticipant()"></ion-input>
+      <ion-button slot="end" (click)="addParticipant()" [disabled]="!newName.trim()">Tambah</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <h3 class="ion-padding-start" style="margin-top: 20px;">Daftar Peserta ({{ participants.length }})</h3>
+
+  <ion-list *ngIf="participants.length > 0; else noData">
+    <ion-item-sliding *ngFor="let p of participants">
+      <ion-item>
+        <ion-icon name="person-circle-outline" slot="start" color="medium"></ion-icon>
+        <ion-label>
+          <h2>{{ p.name }}</h2>
+          <p *ngIf="p.isWinner" style="color: #859b6c;">✓ Sudah Menang</p>
+          <p *ngIf="!p.isWinner">Belum Menang</p>
+        </ion-label>
+        <ion-badge color="secondary" slot="end" *ngIf="p.isWinner">
+          <ion-icon name="checkmark-circle"></ion-icon>
+        </ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="secondary" (click)="editParticipant(p)">
+          <ion-icon slot="icon-only" name="pencil"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="removeParticipant(p.id)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ng-template #noData>
+    <div class="ion-text-center ion-padding" style="color: #c2b8b0; margin-top: 20px;">
+      <ion-icon name="people-outline" style="font-size: 56px;"></ion-icon>
+      <p>Belum ada peserta terdaftar.</p>
+    </div>
+  </ng-template>
+
+</ion-content>
